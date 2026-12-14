@@ -1,0 +1,15 @@
+# 本地大文件/内部数据，不进 GitHub 仓库
+star_goal_web/img/pet_src/
+.bak_v914/
+.workbuddy/
+.verify_shot/
+ui_v*.png
+pet_img_process*.py.bak
+
+# Capacitor 生成的安卓工程（CI 里每次 npx cap add android 全新生成）
+apk/node_modules/
+apk/android/
+
+# 系统杂项
+Thumbs.db
+Desktop.ini

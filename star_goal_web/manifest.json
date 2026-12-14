@@ -1,0 +1,18 @@
+{
+  "name": "摘星岛 · 小朋友打卡",
+  "short_name": "摘星岛",
+  "description": "小朋友的任务打卡、摘星攒星与心愿兑换小岛",
+  "lang": "zh-CN",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#e6dcf7",
+  "background_color": "#fdeef4",
+  "icons": [
+    { "src": "img/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/pwa-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

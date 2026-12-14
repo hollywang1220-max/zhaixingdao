@@ -1,0 +1,17 @@
+{
+  "name": "zhaixingdao-apk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "摘星岛 PWA -> Android APK 封装（Capacitor 云编译）",
+  "scripts": {
+    "prepare-web": "node prepare-web.js",
+    "apk": "npm run prepare-web && npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}

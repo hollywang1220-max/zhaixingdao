@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#e6dcf7" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>⭐ 摘星岛 · 小朋友打卡</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="img/pwa-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="摘星岛" />
+  <link rel="icon" type="image/png" href="img/pwa-192.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261214a" />
+</head>
+<body>
+  <!-- 顶部工具栏（透明浮层） -->
+  <header class="topbar">
+    <div class="today-line"><span id="app-ver" class="app-ver"></span><span id="child-name" class="name-editable" title="点一下改名字">宝贝</span>的摘星岛<span id="today-date"></span></div>
+    <div class="top-actions">
+      <button id="btn-calendar" class="icon-btn" title="任务日历">📅</button>
+      <button id="btn-mute" class="icon-btn" title="声音开关">🔔</button>
+      <button id="btn-role" class="role-btn">👧 孩子</button>
+    </div>
+  </header>
+
+  <!-- 孩子端：AI 插画背景 + 马卡龙小岛 -->
+  <main id="view-child" class="view">
+    <div id="scene" class="scene">
+      <!-- 场景大标题 -->
+      <div class="scene-title">摘星岛</div>
+
+      <!-- 任务图标（散落空中，只显示待办，可拖拽） -->
+      <div id="fruits" class="fruits"></div>
+    </div>
+
+    <!-- 心愿屋 / 宠物小岛 / 扣分小屋入口（固定按钮，全平台一致） -->
+    <div class="corner-actions">
+      <button id="btn-wish" class="corner-btn" title="心愿屋">🎁</button>
+      <button id="btn-pet" class="corner-btn" title="宠物小岛">🐾</button>
+      <button id="btn-deduct" class="corner-btn" title="扣分小屋">➖</button>
+    </div>
+
+    <!-- 首页大宠物：真实陪伴（家长端可隐藏），喂食/摸头/心情/宠物币都在首页，PK 在宠物小岛里 -->
+    <div id="home-pet" class="home-pet">
+      <div class="hp-hud" id="hp-hud"></div>
+      <div class="hp-lvrow" id="hp-lvrow"></div>
+      <div class="hp-world">
+        <div class="hp-bubble" id="hp-bubble"></div>
+        <div class="hp-house" id="hp-house"></div>
+        <img class="hs-front" id="hs-front" alt="" onerror="this.removeAttribute('src')">
+        <div class="hp-stage" id="hp-stage" title="点我摸摸头"></div>
+      </div>
+      <div class="hp-actions">
+        <button id="hp-feed" class="hp-btn" title="喂食">🍪</button>
+        <button id="hp-pat" class="hp-btn" title="摸摸头">🤚</button>
+        <button id="hp-bath" class="hp-btn" title="洗澡">🛁</button>
+        <button id="hp-sweep" class="hp-btn" title="扫便便">🧹</button>
+      </div>
+    </div>
+
+    <!-- 全屏平铺层（心愿屋 / 扣分小屋） -->
+    <div id="spread" class="spread hidden">
+      <button id="spread-close" class="spread-close">✕</button>
+      <div id="spread-body" class="spread-body"></div>
+    </div>
+
+    <!-- 玻璃瓶（右下角集星） -->
+    <div class="bottle" id="bottle" title="我的星星瓶">
+      <svg viewBox="0 0 170 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+            <stop offset="0.45" stop-color="#ffe3f0" stop-opacity="0.25"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0.45"/>
+          </linearGradient>
+          <linearGradient id="corkG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9a86e"/>
+            <stop offset="1" stop-color="#b08a5e"/>
+          </linearGradient>
+          <radialGradient id="innerGlow" cx="0.5" cy="0.85" r="0.65">
+            <stop offset="0" stop-color="#ffd66b" stop-opacity="0.45"/>
+            <stop offset="1" stop-color="#ffd66b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="85" cy="122" rx="84" ry="104" fill="#f7b8d0" opacity="0.18"/>
+        <rect x="66" y="8" width="38" height="20" rx="8" fill="url(#corkG)"/>
+        <rect x="66" y="8" width="38" height="8" rx="4" fill="#e8c494"/>
+        <path d="M 62 30 Q 85 44 108 30 L 104 44 Q 85 56 66 44 Z" fill="#f7a8c0" opacity="0.95"/>
+        <path d="M 67 34 L 67 58 Q 30 78 22 128 Q 16 186 52 206 Q 85 220 118 206 Q 154 186 148 128 Q 140 78 103 58 L 103 34 Z"
+              fill="url(#glassG)" stroke="#fffdf5" stroke-width="4"/>
+        <ellipse cx="85" cy="176" rx="52" ry="30" fill="url(#innerGlow)"/>
+        <path d="M 44 84 Q 32 112 34 152" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75" fill="none"/>
+        <path d="M 56 70 Q 48 82 44 92" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55" fill="none"/>
+        <path d="M 128 96 Q 136 120 134 148" stroke="#ffd9e8" stroke-width="4" stroke-linecap="round" opacity="0.65" fill="none"/>
+        <g id="bottle-stars"></g>
+        <g class="twinkle">
+          <path d="M 150 58 v 12 M 144 64 h 12" stroke="#e8a0c0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g class="twinkle t2">
+          <path d="M 12 148 v 10 M 7 153 h 10" stroke="#e8a0c0" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="twinkle t3">
+          <path d="M 158 170 v 9 M 153.5 174.5 h 9" stroke="#f2c94c" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="bottle-count"><span id="child-stars">0</span> ⭐</div>
+    </div>
+  </main>
+
+  <!-- 家长端 -->
+  <main id="view-parent" class="view hidden">
+    <nav class="parent-tabs">
+      <button class="ptab active" data-tab="tasks">📝 任务</button>
+      <button class="ptab" data-tab="wishes">🎁 心愿</button>
+      <button class="ptab" data-tab="redeem">✅ 核销台</button>
+      <button class="ptab" data-tab="report">📊 报表</button>
+      <button class="ptab" data-tab="pet">🐾 宠物</button>
+      <button class="ptab" data-tab="sync">☁️ 存档</button>
+    </nav>
+
+    <section id="tab-tasks" class="ptab-panel">
+      <button id="btn-add-task" class="big-action small">➕ 新增任务</button>
+      <div id="parent-tasks" class="manage-list"></div>
+    </section>
+
+    <section id="tab-wishes" class="ptab-panel hidden">
+      <button id="btn-add-wish" class="big-action small">➕ 新增心愿</button>
+      <div id="parent-wishes" class="manage-list"></div>
+    </section>
+
+    <section id="tab-redeem" class="ptab-panel hidden">
+      <div id="parent-redeem" class="manage-list"></div>
+    </section>
+
+    <section id="tab-report" class="ptab-panel hidden">
+      <div id="parent-report" class="report-box"></div>
+    </section>
+
+    <section id="tab-sync" class="ptab-panel hidden">
+      <div id="parent-sync"></div>
+    </section>
+
+    <section id="tab-pet" class="ptab-panel hidden">
+      <div id="parent-pet"></div>
+    </section>
+  </main>
+
+  <!-- 弹窗层 -->
+  <div id="modal-mask" class="modal-mask hidden">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <!-- 撒花层 -->
+  <canvas id="confetti" class="confetti hidden"></canvas>
+
+  <!-- 飞星动画层 -->
+  <div id="fly-layer" class="fly-layer"></div>
+
+  <script>window.addEventListener('error', function (ev) {
+    try {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:fixed;left:50%;bottom:16vh;transform:translateX(-50%);z-index:99;background:#f0776d;color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:14px;max-width:86vw;white-space:normal;';
+      var loc = ev.filename ? (' @ ' + String(ev.filename).split('/').pop() + ':' + ev.lineno) : '';
+      t.textContent = ('⚠️ 脚本出错：' + (ev.message || '未知错误') + loc).slice(0, 200);
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 8000);
+    } catch (e) {}
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    try {
+      var r = ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason || '未知 Promise 异常');
+      var t = document.createElement('div');
+      t.style.cssText = 'position:fixed;left:50%;bottom:16vh;transform:translateX(-50%);z-index:99;background:#f0776d;color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:14px;max-width:86vw;white-space:normal;';
+      t.textContent = ('⚠️ 异常：' + r).slice(0, 200);
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 8000);
+    } catch (e) {}
+  });</script>
+  <script src="js/icons.js?v=20261214a"></script>
+  <script src="js/sound.js?v=20261214a"></script>
+  <script src="js/store.js?v=20261214a"></script>
+  <script src="js/app.js?v=20261214a"></script>
+  <script>
+    // PWA：Service Worker（网络优先，离线兜底）
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+    // 记录“安装到主屏幕”的引导按钮
+    let deferredInstall = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      var b = document.getElementById('pwa-install');
+      if (b) b.style.display = 'inline-flex';
+    });
+    window.addEventListener('appinstalled', function () {
+      var b = document.getElementById('pwa-install');
+      if (b) b.style.display = 'none';
+      toast && toast('已安装到本设备 🎉');
+    });
+  </script>
+</body>
+</html>
